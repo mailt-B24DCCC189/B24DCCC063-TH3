@@ -87,35 +87,35 @@
 		layout: false,
 	},
 	{
-  		path: '/thuc-hanh-01',
-  		name: 'Thực hành 01',
-  		icon: 'smile',
-  		routes: [
-    	{
-      	path: '/thuc-hanh-01/bai-1',
-      	name: 'Bài 1: Đoán số',
-      	component: './ThucHanh01/Bai1',
-    	},
-    	{
-      	path: '/thuc-hanh-01/bai-2',
-      	name: 'Bài 2: Todo List',
-      	component: './ThucHanh01/Bai2',
-    	},
-  		],
+		path: '/thuc-hanh-01',
+		name: 'Thực hành 01',
+		icon: 'smile',
+		routes: [
+			{
+				path: '/thuc-hanh-01/bai-1',
+				name: 'Bài 1: Đoán số',
+				component: './ThucHanh01/Bai1',
+			},
+			{
+				path: '/thuc-hanh-01/bai-2',
+				name: 'Bài 2: Todo List',
+				component: './ThucHanh01/Bai2',
+			},
+		],
 	},
 	{
-  		path: '/th02',
-  		name: 'Bài thực hành 02',
-  		icon: 'BookOutlined',
-  		routes: [
-    		{ path: '/th02/bai1', name: 'Trò chơi Oẳn Tù Tì', component: './TH02/Bai1' },
-    		{ path: '/th02/bai2', name: 'Ngân hàng câu hỏi', component: './TH02/Bai2' },
-  		],
+		path: '/th02',
+		name: 'Bài thực hành 02',
+		icon: 'BookOutlined',
+		routes: [
+			{ path: '/th02/bai1', name: 'Trò chơi Oẳn Tù Tì', component: './TH02/Bai1' },
+			{ path: '/th02/bai2', name: 'Ngân hàng câu hỏi', component: './TH02/Bai2' },
+		],
 	},
 	{
-  		path: '/thuc-hanh-03',
-  		name: 'Bài thực hành 03',
-  		icon: 'ScheduleOutlined',
-  		component: './TH03/index', // Đưa component lên thẳng đây để kiểm tra
+		path: '/thuc-hanh-03',
+		name: 'Bài thực hành 03',
+		icon: 'ScheduleOutlined',
+		component: './TH03/index',
 	},
 ];
