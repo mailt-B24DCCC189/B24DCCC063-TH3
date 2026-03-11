@@ -113,15 +113,9 @@
   		],
 	},
 	{
-    	path: '/thuc-hanh-03',
-    	name: 'Bài thực hành 03', // Tên hiển thị trên menu chính
-    	icon: 'ScheduleOutlined', // Icon lịch hẹn
-    	routes: [
-      		{
-        		path: '/thuc-hanh-03/dat-lich',
-        		name: 'Đặt lịch dịch vụ', // Submenu
-        		component: './TH03/index', // Đường dẫn tới file index.tsx của bài 3
-      		},
-    	],
-  	},
+  		path: '/thuc-hanh-03',
+  		name: 'Bài thực hành 03',
+  		icon: 'ScheduleOutlined',
+  		component: './TH03/index', // Đưa component lên thẳng đây để kiểm tra
+	},
 ];

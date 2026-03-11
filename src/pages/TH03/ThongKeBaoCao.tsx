@@ -1,28 +1,29 @@
 import React from 'react';
-import { Card, Row, Col } from 'antd';
-import ColumnChart from '@/components/Chart/ColumnChart'; // Sử dụng component sẵn có của bạn
+import { Card, Row, Col, Statistic } from 'antd';
+import ColumnChart from '@/components/Chart/ColumnChart';
 
-const ThongKeBaoCao = () => {
-  const dataThongKe = [
-    { type: 'Cắt tóc', sales: 1500000 },
-    { type: 'Spa', sales: 3200000 },
-    { type: 'Sửa chữa', sales: 800000 },
-  ];
+const ThongKeBaoCao = ({ lichHen }: any) => {
+  const chartData = {
+    xAxis: ['Chờ duyệt', 'Xác nhận', 'Hoàn thành', 'Hủy'],
+    yAxis: [[
+      lichHen.filter((l: any) => l.trangThai === 'Chờ duyệt').length,
+      lichHen.filter((l: any) => l.trangThai === 'Xác nhận').length,
+      lichHen.filter((l: any) => l.trangThai === 'Hoàn thành').length,
+      lichHen.filter((l: any) => l.trangThai === 'Hủy').length,
+    ]],
+    yLabel: ['Số lịch hẹn'],
+  };
+
+  const doanhThu = lichHen.filter((l: any) => l.trangThai === 'Hoàn thành').length * 150000;
 
   return (
-    <Row gutter={16}>
-      <Col span={12}>
-        <Card title="Doanh thu theo dịch vụ">
-        <ColumnChart xField="type" yField="sales" data={dataThongKe} />
-        </Card>
-      </Col>
-      <Col span={12}>
-        <Card title="Số lượng lịch hẹn theo tháng">
-           {/* Thêm biểu đồ khác tại đây */}
-           <p>Tháng 3: 45 lịch hẹn</p>
-        </Card>
-      </Col>
-    </Row>
+    <div>
+      <Row gutter={16} style={{ marginBottom: 20 }}>
+        <Col span={12}><Card><Statistic title="Tổng doanh thu dự tính" value={doanhThu} suffix="đ" /></Card></Col>
+        <Col span={12}><Card><Statistic title="Tổng lịch hẹn hệ thống" value={lichHen.length} /></Card></Col>
+      </Row>
+      <Card title="Phân tích trạng thái lịch hẹn"><ColumnChart {...chartData} height={300} /></Card>
+    </div>
   );
 };
 export default ThongKeBaoCao;
